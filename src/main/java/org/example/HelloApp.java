@@ -2,17 +2,21 @@ package org.example;
 
 public class HelloApp {
     public static void main(String[] args) {
-        String name = "";
-        String with = " is ";
-        String status = "Grandmaster";
-
-        if (args.length > 0) {
-            for (int i = 0; i < args.length; i++) {
-                name = name + args[i] + " ";
-            }
+        if (args.length == 0) {
+            System.out.println("Hello, World!");
         } else {
-            name = "Satvik";
+            StringBuilder nameBuilder = new StringBuilder();
+            boolean first = true;
+
+            for (String name : args) {
+                if (!first) {
+                    nameBuilder.append(", ");
+                }
+                nameBuilder.append(name);
+                first = false;
+            }
+
+            System.out.println("Hello, " + nameBuilder.toString() + "!");
         }
-        System.out.println("Hello, " + name.trim() + with + status + "!");
     }
 }
