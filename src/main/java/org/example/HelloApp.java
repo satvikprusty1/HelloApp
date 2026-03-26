@@ -6,17 +6,17 @@ public class HelloApp {
             System.out.println("Hello, World!");
         } else {
             StringBuilder nameBuilder = new StringBuilder();
-            boolean first = true;
 
             for (String name : args) {
-                if (!first) {
-                    nameBuilder.append(", ");
-                }
-                nameBuilder.append(name);
-                first = false;
+                nameBuilder.append(name).append(", ");
             }
 
-            System.out.println("Hello, " + nameBuilder.toString() + "!");
+            String result = "";
+            if (nameBuilder.length() > 0) {
+                result = nameBuilder.substring(0, nameBuilder.length() - 2);
+            }
+
+            System.out.println("Hello, " + result + "!");
         }
     }
 }
